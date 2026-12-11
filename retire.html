@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>หลังเกษียณอยากได้เงินกี่บาท? คำนวณเงินก้อนที่ต้องมี | ประกันย่อยง่าย</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="หลังเกษียณอยากได้เงินกี่บาท? คำนวณเงินก้อนที่ต้องมี | ประกันย่อยง่าย">
+<meta property="og:description" content="ลองคำนวณว่าถ้าอยากใช้ชีวิตหลังเกษียณตามที่ตั้งใจ ต้องมีเงินก้อนเท่าไร ตอนนี้ไปได้ถึงไหน และต้องออมเพิ่มเดือนละเท่าไร ใช้เวลาราว 2 นาที ฟรี">
+<meta property="og:url" content="https://ezprakan.github.io/retire.html">
+<meta property="og:image" content="https://ezprakan.github.io/og-image.png">
+<meta name="description" content="ลองคำนวณว่าถ้าอยากใช้ชีวิตหลังเกษียณตามที่ตั้งใจ ต้องมีเงินก้อนเท่าไร ตอนนี้ไปได้ถึงไหน และต้องออมเพิ่มเดือนละเท่าไร ใช้เวลาราว 2 นาที ฟรี">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ezprakan.github.io/retire.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6F0; --card:#FFFFFF; --ink:#2B2320; --ink2:#6B5F58; --line:#EADFD7; --soft:#FBEFE8;
+  --red:#D31145; --red-d:#B00E39; --red-soft:#FFE3EA; --green:#05964A; --ok:#1B7F46; --ok-bg:#E6F4EC; --warn:#8A5200; --warn-bg:#FFF1D6;
+  --shadow:0 1px 2px rgba(60,30,20,.05),0 8px 24px rgba(60,30,20,.08);
+  --f:"Prompt","Sukhumvit Set","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:400;font-size:17px;line-height:1.85;letter-spacing:.1px;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+p,li,.hint,.sub,.note{text-wrap:pretty}
+a{color:var(--red)}
+button,input,select{font-family:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid #F7B5C4;outline-offset:2px;border-radius:10px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.top a{font-size:16px;text-decoration:none;font-weight:400}
+.brand{font-weight:500;color:var(--ink);text-decoration:none}
+.dots{display:flex;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.dots li{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.dots li.on{background:var(--red)}
+.card{background:var(--card);border-radius:22px;padding:28px 22px;box-shadow:var(--shadow);margin-bottom:20px}
+.eyebrow{font-size:15px;color:var(--red);font-weight:500;margin-bottom:10px}
+h1{font-size:27px;line-height:1.5;margin-bottom:16px}
+h2{font-size:22px;line-height:1.55;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:16.5px;font-weight:400;line-height:1.85}
+.q{margin-top:30px}
+.q>label,.q>.lab{display:block;font-weight:500;font-size:17px;line-height:1.6;margin-bottom:8px}
+.hint{font-size:15px;line-height:1.7;color:var(--ink2);font-weight:400;margin-bottom:12px}
+input[type=text],input[type=number],input[type=tel]{width:100%;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:18px;background:#fff;color:var(--ink);font-weight:400}
+input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:56px;padding:12px 18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-weight:400;font-size:16.5px;line-height:1.6}
+.chip input:checked+span{border-color:var(--red);background:var(--red-soft);color:var(--red-d);font-weight:500}
+.chip input:focus-visible+span{outline:3px solid #F7B5C4;outline-offset:2px}
+.chips.stack .chip{flex:1 1 100%}
+.btns{display:flex;gap:14px;margin-top:32px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 18px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:500;font-size:17px;cursor:pointer;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(211,17,69,.25)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{flex:0 0 auto;background:#fff;color:var(--ink2);border:1.5px solid var(--line);box-shadow:none;font-weight:400}
+.btn.line{background:var(--green);box-shadow:0 6px 16px rgba(5,150,74,.25)}
+.err{color:#B3261E;font-size:15.5px;line-height:1.7;font-weight:400;margin-top:16px}
+.note{font-size:14.5px;line-height:1.8;color:var(--ink2);font-weight:400;margin-top:20px}
+/* result */
+.hero{text-align:center}
+.big{font-size:46px;line-height:1.3;font-weight:600;color:var(--red);margin:6px 0 2px;letter-spacing:-.5px}
+.big small{font-size:20px;font-weight:500;margin-left:4px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;line-height:1.6;border-bottom:1px solid var(--line);font-weight:400}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:600;text-align:right}
+.kv span{color:var(--ink2)}
+.callout{border-radius:16px;padding:18px 18px;font-size:16.5px;line-height:1.8;font-weight:400;margin-top:18px}
+.callout.warn{background:var(--warn-bg);color:var(--warn)}
+.callout.ok{background:var(--ok-bg);color:var(--ok)}
+.list{margin:14px 0 0;padding-left:22px;font-weight:400;color:var(--ink2);font-size:16.5px;line-height:1.85}
+.list li{margin-bottom:16px}
+.closing{text-align:center}
+.closing p.big2{font-size:23px;line-height:1.7;font-weight:500;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2B2320;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;max-width:90vw;z-index:20}
+@media (max-width:360px){.row2{grid-template-columns:1fr}.big{font-size:38px}}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="gut"><div class="col">
+  <div class="top"><a class="brand" href="index.html">ประกันย่อยง่าย</a><a href="index.html">← กลับหน้าแรก</a></div>
+
+  <ol class="dots" id="dots" style="margin-bottom:22px" aria-label="ความคืบหน้า"><li></li><li></li><li></li><li></li></ol>
+
+  <!-- intro -->
+  <section id="s0" class="card">
+    <p class="eyebrow">ใช้เวลาราว 2 นาที · ฟรี</p>
+    <h1>หลังเกษียณอยากได้เงินกี่บาท?</h1>
+    <p class="sub">ลองดูว่าถ้าอยากใช้ชีวิตหลังเกษียณแบบที่ตั้งใจไว้ ต้องมีเงินก้อนเท่าไร ตอนนี้ที่เก็บอยู่ไปได้ถึงไหน และต้องออมเพิ่มเดือนละเท่าไร</p>
+    <div class="btns"><button class="btn" id="go" type="button">เริ่มเลย</button></div>
+    <p class="note">ไม่ต้องกรอกชื่อหรือเบอร์โทร ข้อมูลที่กรอกอยู่ในเครื่องคุณเท่านั้น จะส่งให้ที่ปรึกษาก็ต่อเมื่อคุณกดปุ่มเองตอนท้าย</p>
+  </section>
+
+  <!-- step 1 -->
+  <section id="s1" class="card" hidden>
+    <p class="eyebrow">1 จาก 4 · ชีวิตหลังเกษียณที่อยากได้</p>
+    <h2>อยากเกษียณตอนไหน และอยากใช้เดือนละเท่าไร</h2>
+    <div class="row2 q">
+      <div><label for="age" class="lab" style="display:block;font-weight:500;line-height:1.6;margin-bottom:8px">อายุตอนนี้</label><input id="age" type="number" inputmode="numeric" min="18" max="70" placeholder="เช่น 38"></div>
+      <div><label for="ret" class="lab" style="display:block;font-weight:500;line-height:1.6;margin-bottom:8px">อยากเกษียณตอนอายุ</label><input id="ret" type="number" inputmode="numeric" min="20" max="80" placeholder="เช่น 60"></div>
+    </div>
+    <div class="q">
+      <label for="life">คิดว่าจะมีชีวิตอยู่ถึงอายุเท่าไร</label>
+      <p class="hint">เป็นแค่การวางแผนให้เงินไม่หมดก่อนวันนั้น ไม่แน่ใจลองใส่ 85–90 ได้ คนเราอยู่ได้นานกว่าที่คิด เผื่อไว้ดีกว่าเผื่อน้อยไป</p>
+      <input id="life" type="number" inputmode="numeric" min="50" max="110" placeholder="เช่น 85">
+    </div>
+    <div class="q">
+      <label for="spend">หลังเกษียณ อยากมีเงินใช้เดือนละ (บาท)</label>
+      <p class="hint">คิดเป็นเงินวันนี้ เช่น ตอนนี้ใช้เดือนละ 40,000 ถ้าหลังเกษียณอยากใช้เท่าเดิมก็ใส่ 40,000 หน้าถัดไปจะถามต่อว่าค่ารักษาพยาบาล ท่องเที่ยว และงานสังสรรค์ รวมอยู่ในนี้แล้วหรือยัง</p>
+      <input id="spend" type="text" inputmode="numeric" placeholder="เช่น 30,000" autocomplete="off">
+    </div>
+    <p class="err" id="e1" role="alert" hidden></p>
+    <div class="btns"><button class="btn ghost" type="button" data-back="0">ย้อนกลับ</button><button class="btn" type="button" data-next="1">ถัดไป</button></div>
+  </section>
+
+  <!-- step 2 -->
+  <section id="s2" class="card" hidden>
+    <p class="eyebrow">2 จาก 4 · เผื่อไว้ให้ครบ</p>
+    <h2>เงินเดือนละที่ใส่ไว้ รวมเรื่องเหล่านี้แล้วหรือยัง</h2>
+    <p class="sub">หลายคนลืมสามเรื่องนี้ตอนวางแผน แต่มักเป็นส่วนที่ใช้จริงมากขึ้นหลังเกษียณ ถ้ายังไม่รวม เลือกจำนวนที่อยากเผื่อต่อเดือนเป็นเงินวันนี้ได้เลย ตัวเลือกเป็นตัวอย่างให้กะง่ายขึ้น ไม่ใช่ค่าเฉลี่ยของคนทั่วไป</p>
+    <div class="q">
+      <div class="lab">ค่ารักษาพยาบาลและดูแลสุขภาพ</div>
+      <p class="hint">เช่น ตรวจสุขภาพ ค่ายา ค่ารักษา เบี้ยประกันสุขภาพ ค่าผู้ดูแลถ้าจำเป็น</p>
+      <div class="chips stack" role="radiogroup" aria-label="ค่ารักษาพยาบาลและดูแลสุขภาพ">
+        <label class="chip"><input type="radio" name="hc" value="inc"><span>รวมอยู่ในเงินที่ใส่ไว้แล้ว</span></label>
+        <label class="chip"><input type="radio" name="hc" value="add"><span>ยังไม่รวม ขอเผื่อเพิ่ม</span></label>
+      </div>
+      <div id="hcBox" hidden style="margin-top:14px">
+        <label for="hcAmt" class="lab" style="display:block;font-weight:500;line-height:1.6;margin-bottom:8px">เผื่อค่ารักษาพยาบาลเพิ่มเดือนละ (บาท)</label>
+        <input id="hcAmt" type="text" inputmode="numeric" placeholder="เช่น 5,000" autocomplete="off">
+      </div>
+    </div>
+    <div class="q">
+      <div class="lab">ท่องเที่ยว</div>
+      <p class="hint">ทั้งในและต่างประเทศ ถ้าอยากไปปีละครั้งสองครั้ง เอาค่าใช้จ่ายทั้งปีหารด้วย 12</p>
+      <div class="chips stack" role="radiogroup" aria-label="ท่องเที่ยว">
+        <label class="chip"><input type="radio" name="tv" value="inc"><span>รวมอยู่ในเงินที่ใส่ไว้แล้ว</span></label>
+        <label class="chip"><input type="radio" name="tv" value="add"><span>ยังไม่รวม ขอเผื่อเพิ่ม</span></label>
+      </div>
+      <div id="tvBox" hidden style="margin-top:14px">
+        <label for="tvAmt" class="lab" style="display:block;font-weight:500;line-height:1.6;margin-bottom:8px">เผื่อท่องเที่ยวเพิ่มเดือนละ (บาท)</label>
+        <input id="tvAmt" type="text" inputmode="numeric" placeholder="เช่น 5,000" autocomplete="off">
+      </div>
+    </div>
+    <div class="q">
+      <div class="lab">งานสังสรรค์และนันทนาการ</div>
+      <p class="hint">เช่น งานเลี้ยง งานบุญ งานแต่งงาน ของขวัญ กินข้าวนอกบ้าน งานอดิเรก</p>
+      <div class="chips stack" role="radiogroup" aria-label="งานสังสรรค์และนันทนาการ">
+        <label class="chip"><input type="radio" name="sc" value="inc"><span>รวมอยู่ในเงินที่ใส่ไว้แล้ว</span></label>
+        <label class="chip"><input type="radio" name="sc" value="add"><span>ยังไม่รวม ขอเผื่อเพิ่ม</span></label>
+      </div>
+      <div id="scBox" hidden style="margin-top:14px">
+        <label for="scAmt" class="lab" style="display:block;font-weight:500;line-height:1.6;margin-bottom:8px">เผื่องานสังสรรค์และนันทนาการเพิ่มเดือนละ (บาท)</label>
+        <input id="scAmt" type="text" inputmode="numeric" placeholder="เช่น 3,000" autocomplete="off">
+      </div>
+    </div>
+    <p class="err" id="e2" role="alert" hidden></p>
+    <div class="btns"><button class="btn ghost" type="button" data-back="1">ย้อนกลับ</button><button class="btn" type="button" data-next="2">ถัดไป</button></div>
+  </section>
+
+  <!-- step 3 -->
+  <section id="s3" class="card" hidden>
+    <p class="eyebrow">3 จาก 4 · สิ่งที่มีอยู่</p>
+    <h2>เงินที่เตรียมไว้สำหรับวันนั้น</h2>
+    <p class="sub">กะคร่าวๆ ได้เลย เลือกข้อที่ใกล้ที่สุด ไม่ต้องเป๊ะ ถ้ารู้ตัวเลขจริงเลือก "ใส่เอง" ได้ ตัวเลือกเป็นตัวอย่างให้กะง่ายขึ้น ไม่ใช่ค่าเฉลี่ยของคนทั่วไป</p>
+    <div class="q">
+      <label for="sav">เงินที่เก็บไว้สำหรับเกษียณตอนนี้ (บาท)</label>
+      <p class="hint">เช่น เงินออม กองทุน หุ้น กองทุนสำรองเลี้ยงชีพ ไม่รวมบ้านที่อยู่อาศัย และไม่รวมเงินสำรองฉุกเฉิน</p>
+      <input id="sav" type="text" inputmode="numeric" placeholder="เช่น 300,000" autocomplete="off">
+    </div>
+    <div class="q">
+      <label for="mon">ตอนนี้ออมเพื่อเกษียณเดือนละ (บาท)</label>
+      <p class="hint">รวมทุกทาง เช่น หักเข้ากองทุน ออมเอง ส่งเบี้ยประกันบำนาญ ถ้ายังไม่ได้ออมเลือก "ยังไม่ได้ออม"</p>
+      <input id="mon" type="text" inputmode="numeric" placeholder="เช่น 5,000" autocomplete="off">
+    </div>
+    <div class="q">
+      <label for="pen">รายได้ประจำหลังเกษียณที่คาดว่าจะได้เดือนละ (บาท)</label>
+      <p class="hint">เช่น บำนาญ ประกันสังคม ค่าเช่า ใส่เป็นจำนวนที่จะได้รับตอนเกษียณ ถ้าไม่แน่ใจเลือก "ไม่มี / ไม่แน่ใจ" ไว้ก่อน ผลจะระมัดระวังกว่า</p>
+      <input id="pen" type="text" inputmode="numeric" placeholder="เช่น 8,000" autocomplete="off">
+    </div>
+    <div class="btns"><button class="btn ghost" type="button" data-back="2">ย้อนกลับ</button><button class="btn" type="button" data-next="3">ถัดไป</button></div>
+  </section>
+
+  <!-- step 4 -->
+  <section id="s4" class="card" hidden>
+    <p class="eyebrow">4 จาก 4 · สมมติฐานที่ใช้คำนวณ</p>
+    <h2>เงินเฟ้อและผลตอบแทน</h2>
+    <p class="sub">ไม่รู้จะเลือกอะไร ใช้ค่าที่เลือกไว้ให้แล้วได้เลย เปลี่ยนแล้วผลจะเปลี่ยนตาม</p>
+    <div class="q">
+      <div class="lab">ของแพงขึ้นเฉลี่ยปีละ (เงินเฟ้อ)</div>
+      <div class="chips" role="radiogroup" aria-label="เงินเฟ้อ">
+        <label class="chip"><input type="radio" name="inf" value="2"><span>2%</span></label>
+        <label class="chip"><input type="radio" name="inf" value="3" checked><span>3%</span></label>
+        <label class="chip"><input type="radio" name="inf" value="4"><span>4%</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="lab">เงินที่ออมโตเฉลี่ยปีละ ระหว่างที่ยังออมอยู่</div>
+      <p class="hint">ยิ่งสูงยิ่งเสี่ยงมากขึ้น และผลจริงไม่แน่นอน การเลือกค่ากลางไว้ก่อนเป็นวิธีที่ระมัดระวัง</p>
+      <div class="chips" role="radiogroup" aria-label="ผลตอบแทนเฉลี่ยต่อปี">
+        <label class="chip"><input type="radio" name="rt" value="3"><span>3% ต่ำ</span></label>
+        <label class="chip"><input type="radio" name="rt" value="5" checked><span>5% กลาง</span></label>
+        <label class="chip"><input type="radio" name="rt" value="7"><span>7% สูง</span></label>
+      </div>
+    </div>
+    <div class="q" id="miBox" hidden>
+      <div class="lab">ค่ารักษาพยาบาลแพงขึ้นเฉลี่ยปีละ</div>
+      <p class="hint">สภาพัฒน์ประเมินเงินเฟ้อค่ารักษาพยาบาลของไทยปี 2568 ราว 10.8% ต่อปี แต่ระยะยาวไม่แน่นอน จึงให้เลือกเองได้ ใช้กับส่วนที่คุณเผื่อค่ารักษาเพิ่มเท่านั้น</p>
+      <div class="chips" role="radiogroup" aria-label="เงินเฟ้อค่ารักษาพยาบาล">
+        <label class="chip"><input type="radio" name="mi" value="6"><span>6%</span></label>
+        <label class="chip"><input type="radio" name="mi" value="8" checked><span>8%</span></label>
+        <label class="chip"><input type="radio" name="mi" value="10"><span>10%</span></label>
+      </div>
+    </div>
+    <p class="note" style="margin-top:22px">หลังเกษียณ ระบบใช้ผลตอบแทน 3% ต่อปี เพราะเงินเริ่มถูกถอนใช้ จึงควรระมัดระวังกว่าช่วงออม</p>
+    <div class="btns"><button class="btn ghost" type="button" data-back="3">ย้อนกลับ</button><button class="btn" type="button" id="calc">ดูผล</button></div>
+  </section>
+
+  <!-- result -->
+  <div id="res" hidden>
+    <section class="card hero">
+      <p class="eyebrow">เงินก้อนที่ควรมีตอนเกษียณ</p>
+      <p class="big" id="r-val"></p>
+      <p class="sub" id="r-val-sub"></p>
+    </section>
+
+    <section class="card">
+      <h2>ค่าใช้จ่ายต่อเดือนที่คำนวณไว้</h2>
+      <div id="r-need-rows"></div>
+      <p class="note" id="r-inc"></p>
+      <p class="note" id="r-assume"></p>
+    </section>
+
+    <section class="card">
+      <h2>แผนที่ทำอยู่ตอนนี้ไปได้ถึงไหน</h2>
+      <div id="r-rows"></div>
+      <div class="callout" id="r-cover"></div>
+      <div class="callout" id="r-last"></div>
+    </section>
+
+    <section class="card" id="r-gap-card">
+      <h2 id="r-gap-title"></h2>
+      <div id="r-gap-rows"></div>
+      <div class="callout" id="r-delay"></div>
+    </section>
+
+    <section class="card">
+      <h2>เรื่องแบบนี้ เครื่องมือที่ช่วยได้ไม่เหมือนกัน</h2>
+      <ul class="list" id="r-tools"></ul>
+    </section>
+
+    <section class="card closing">
+      <p class="big2">ตัวเลขนี้ไม่ได้มีไว้ให้ตกใจ<br>แต่มีไว้ให้รู้ว่าควรเริ่มตรงไหน</p>
+      <p class="sub">ส่งผลนี้ให้ผมทาง LINE แล้วเรามาดูกันว่าแผนของคุณควรเริ่มจากส่วนไหนก่อน ฟรี ไม่มีข้อผูกมัด</p>
+      <div class="btns"><button class="btn line" type="button" id="send">ส่งผลให้ที่ปรึกษาทาง LINE</button></div>
+      <div class="btns" style="margin-top:12px"><button class="btn ghost" type="button" id="again" style="flex:1">ลองใหม่ด้วยตัวเลขอื่น</button></div>
+      <p class="note">ผลนี้เป็นการประมาณการเบื้องต้นจากตัวเลขและสมมติฐานที่คุณเลือก ไม่ใช่คำแนะนำทางการเงินหรือการวางแผนเฉพาะบุคคล ผลตอบแทนและเงินเฟ้อจริงอาจต่างจากที่สมมติไว้</p>
+    </section>
+  </div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var LINE_ADD = 'https://lin.ee/B29OOa0';
+  var LINE_MSG = 'https://line.me/R/oaMessage/%40ezprakan/?';
+  var POST_RET = 0.03;   // ผลตอบแทนหลังเกษียณ (ต่อปี) คงที่แบบระมัดระวัง
+  var DELAY_YRS = 5;     // จำลองกรณีเริ่มออมเพิ่มช้าไป
+  var EXTRAS = [['hc', 'ค่ารักษาพยาบาล'], ['tv', 'ท่องเที่ยว'], ['sc', 'งานสังสรรค์และนันทนาการ']];
+  var $ = function (id) { return document.getElementById(id); };
+  var steps = ['s0', 's1', 's2', 's3', 's4'];
+  var cur = 0, last = null;
+
+  function num(id) { var v = String($(id).value || '').replace(/[^\d.]/g, ''); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function radio(name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ''; }
+  function comma(n) { return Math.round(n).toLocaleString('en-US'); }
+  function baht(n) { return '฿' + comma(n); }
+  function money(n) {
+    if (n >= 1e6) { var m = n / 1e6; return (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10) + ' ล้านบาท'; }
+    return baht(n);
+  }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { el.hidden = true; }, 3200); }
+
+  ['spend', 'sav', 'mon', 'pen', 'hcAmt', 'tvAmt', 'scAmt'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var d = this.value.replace(/[^\d]/g, '');
+      this.value = d ? Number(d).toLocaleString('en-US') : '';
+    });
+  });
+
+
+  // ---- ตัวเลือกสำเร็จรูป: ติ๊กเลือกก่อน หรือเลือก "ใส่เอง" (ตัวเลขชุดนี้เป็นตัวอย่างให้กะง่ายขึ้น ไม่ใช่ค่าเฉลี่ยของคนไทย) ----
+  // approx = ช่วงที่ใช้ค่ากลางของช่วงในการคำนวณ
+  var PRE = {
+    spend: { v: [[20000, '20,000'], [30000, '30,000'], [50000, '50,000'], [80000, '80,000']] },
+    hcAmt: { v: [[2000, '2,000'], [5000, '5,000'], [10000, '10,000']] },
+    tvAmt: { v: [[1000, '1,000 (ปีละ 12,000)'], [3000, '3,000 (ปีละ 36,000)'], [6000, '6,000 (ปีละ 72,000)']] },
+    scAmt: { v: [[1000, '1,000'], [3000, '3,000'], [5000, '5,000']] },
+    sav: { approx: true, v: [[0, 'ยังไม่มี'], [250000, 'ไม่เกิน 500,000'], [1250000, '500,000 – 2 ล้าน'], [3500000, '2 – 5 ล้าน']] },
+    mon: { approx: true, v: [[0, 'ยังไม่ได้ออม'], [1500, 'ไม่เกิน 3,000'], [6500, '3,000 – 10,000'], [20000, '10,000 – 30,000']] },
+    pen: { approx: true, v: [[0, 'ไม่มี / ไม่แน่ใจ'], [2500, 'ไม่เกิน 5,000'], [7500, '5,000 – 10,000'], [15000, '10,000 – 20,000']] }
+  };
+  var approx = {};
+  Object.keys(PRE).forEach(function (id) {
+    var cfg = PRE[id], inp = $(id), box = document.createElement('div');
+    box.className = 'chips'; box.setAttribute('role', 'radiogroup');
+    box.innerHTML = cfg.v.map(function (o) { return '<label class="chip"><input type="radio" name="pc_' + id + '" value="' + o[0] + '"><span>' + o[1] + '</span></label>'; }).join('') +
+      '<label class="chip"><input type="radio" name="pc_' + id + '" value="custom"><span>ใส่เอง</span></label>';
+    inp.parentNode.insertBefore(box, inp); inp.hidden = true; inp.style.marginTop = '12px';
+    box.addEventListener('change', function () {
+      var v = radio('pc_' + id);
+      approx[id] = !!cfg.approx && v !== 'custom' && Number(v) > 0;
+      if (v === 'custom') { inp.hidden = false; inp.value = ''; inp.focus(); }
+      else { inp.hidden = true; inp.value = Number(v) ? Number(v).toLocaleString('en-US') : ''; }
+    });
+  });
+  function anyApprox() { return Object.keys(approx).some(function (k) { return approx[k]; }); }
+
+  function toggleExtras() { EXTRAS.forEach(function (e) { $(e[0] + 'Box').hidden = radio(e[0]) !== 'add'; }); }
+  EXTRAS.forEach(function (e) {
+    document.querySelectorAll('input[name="' + e[0] + '"]').forEach(function (r) { r.addEventListener('change', toggleExtras); });
+  });
+
+  function show(i) {
+    cur = i;
+    steps.forEach(function (s, k) { $(s).hidden = k !== i; });
+    $('res').hidden = true;
+    var lis = $('dots').children;
+    for (var k = 0; k < lis.length; k++) lis[k].className = (i >= 1 && k < i) ? 'on' : '';
+    $('dots').hidden = i === 0;
+    window.scrollTo(0, 0);
+    var h = $(steps[i]).querySelector('h1,h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function err(id, msg) { var e = $(id); e.textContent = msg; e.hidden = !msg; return !msg; }
+
+  function valid1() {
+    var a = num('age'), r = num('ret'), l = num('life'), s = num('spend');
+    if (a < 18 || a > 70) return err('e1', 'ใส่อายุตอนนี้ระหว่าง 18–70 ปี');
+    if (r <= a || r > 80) return err('e1', 'อายุที่อยากเกษียณต้องมากกว่าอายุตอนนี้ และไม่เกิน 80');
+    if (l <= r || l > 110) return err('e1', 'อายุที่คิดว่าจะมีชีวิตถึง ต้องมากกว่าอายุที่เกษียณ และไม่เกิน 110');
+    if (s < 1) return err('e1', 'เลือกหรือใส่จำนวนเงินที่อยากมีใช้ต่อเดือนหลังเกษียณ');
+    return err('e1', '');
+  }
+  function valid2() {
+    for (var i = 0; i < EXTRAS.length; i++) {
+      var k = EXTRAS[i][0], v = radio(k);
+      if (!v) return err('e2', 'เลือกให้ครบทั้ง 3 ข้อ ว่ารวมอยู่ในเงินที่ใส่ไว้แล้วหรือยัง');
+      if (v === 'add' && num(k + 'Amt') < 1) return err('e2', 'ข้อ ' + EXTRAS[i][1] + ': เลือกหรือใส่จำนวนเงินที่อยากเผื่อ หรือเลือกว่ารวมอยู่ในเงินที่ใส่ไว้แล้ว');
+    }
+    return err('e2', '');
+  }
+
+  // ---- การคำนวณ ----
+  // GN = ค่าใช้จ่ายทั่วไป/เดือน ณ วันเกษียณ (ปรับเงินเฟ้อทั่วไป), HN = ส่วนเผื่อค่ารักษา/เดือน ณ วันเกษียณ (ปรับเงินเฟ้อค่ารักษา)
+  // ถอนต้นปีที่ t หลังเกษียณ = (GN x (1+inf)^t + HN x (1+mi)^t) x 12 ลบรายได้ประจำ x 12 (ไม่ต่ำกว่า 0)
+  function withdrawal(GN, HN, pen, inf, mi, t) { return Math.max(0, (GN * Math.pow(1 + inf, t) + HN * Math.pow(1 + mi, t)) * 12 - pen * 12); }
+
+  function calc(p) {
+    var hc = p.hc || 0, tv = p.tv || 0, sc = p.sc || 0, mi = p.mi || p.inf;
+    var ys = p.ret - p.age, N = p.life - p.ret, n = ys * 12, i = p.rPre / 12;
+    var G = p.spend + tv + sc;
+    var GN = G * Math.pow(1 + p.inf, ys), HN = hc * Math.pow(1 + mi, ys);
+    var needRet = GN + HN;
+    var nest = 0, t;
+    for (t = 0; t < N; t++) nest += withdrawal(GN, HN, p.pen, p.inf, mi, t) / Math.pow(1 + POST_RET, t);
+    var g = Math.pow(1 + i, n);
+    var fv = p.sav * g + p.mon * ((g - 1) / i);
+    var gap = Math.max(0, nest - fv);
+    var extra = gap > 0 ? gap * i / (g - 1) : 0;
+    var d = Math.min(DELAY_YRS, ys - 1), extraLate = 0;
+    if (gap > 0 && d >= 1) { var gl = Math.pow(1 + i, n - d * 12); extraLate = gap * i / (gl - 1); }
+    var bal = fv, lasted = 0, w;
+    for (t = 0; t < N; t++) {
+      w = withdrawal(GN, HN, p.pen, p.inf, mi, t);
+      if (bal >= w) { bal = (bal - w) * (1 + POST_RET); lasted = t + 1; }
+      else { lasted = t + bal / w; break; }
+    }
+    return { ys: ys, N: N, G: G, GN: GN, HN: HN, needRet: needRet, totalToday: G + hc, nest: nest, nestToday: nest / Math.pow(1 + p.inf, ys), fv: fv, gap: gap, extra: extra, extraLate: extraLate, delay: d,
+      lastAge: p.ret + lasted, coverPct: nest > 0 ? Math.min(100, fv / nest * 100) : 100, enough: gap <= 0 || nest <= 0 };
+  }
+
+  function compute() {
+    var p = { age: num('age'), ret: num('ret'), life: num('life'), spend: num('spend'), sav: num('sav'), mon: num('mon'), pen: num('pen'),
+      hc: radio('hc') === 'add' ? num('hcAmt') : 0, tv: radio('tv') === 'add' ? num('tvAmt') : 0, sc: radio('sc') === 'add' ? num('scAmt') : 0,
+      inf: (+radio('inf') || 3) / 100, mi: (+radio('mi') || 8) / 100, rPre: (+radio('rt') || 5) / 100,
+      inc: { hc: radio('hc') === 'inc', tv: radio('tv') === 'inc', sc: radio('sc') === 'inc' } };
+    var R = calc(p); R.p = p; return R;
+  }
+
+  function render(R) {
+    var p = R.p;
+    $('r-val').innerHTML = money(R.nest).replace(/ล้านบาท$/, '<small>ล้านบาท</small>');
+    if (R.nest < 1e6) $('r-val').textContent = money(R.nest);
+    if (R.nest <= 0) { $('r-val').textContent = baht(0); $('r-val-sub').textContent = 'รายได้ประจำที่คุณใส่ไว้ครอบคลุมค่าใช้จ่ายที่ตั้งใจแล้วตลอดช่วงที่วางแผน ลองเพิ่มเงินที่อยากใช้ต่อเดือนดูอีกครั้งได้'; }
+    else {
+      $('r-val-sub').textContent = 'เพื่อใช้เดือนละรวม ' + baht(R.totalToday) + ' (เงินวันนี้) ซึ่งเมื่อถึงวันเกษียณตอนอายุ ' + p.ret + ' ราคาของจะสูงขึ้น เท่ากับเดือนละราว ' + baht(R.needRet) + ' ใช้ไปถึงอายุ ' + p.life + ' ถ้าคิดเป็นค่าเงินวันนี้ เงินก้อนนี้เท่ากับราว ' + money(R.nestToday);
+    }
+
+    var inflG = Math.pow(1 + p.inf, R.ys), inflM = Math.pow(1 + p.mi, R.ys);
+    var nr = '<div class="kv"><span>ค่าใช้จ่ายที่ตั้งใจไว้</span><b>' + baht(p.spend) + ' → ' + baht(p.spend * inflG) + '</b></div>';
+    if (p.hc > 0) nr += '<div class="kv"><span>เผื่อค่ารักษาพยาบาล</span><b>' + baht(p.hc) + ' → ' + baht(p.hc * inflM) + '</b></div>';
+    if (p.tv > 0) nr += '<div class="kv"><span>เผื่อท่องเที่ยว</span><b>' + baht(p.tv) + ' → ' + baht(p.tv * inflG) + '</b></div>';
+    if (p.sc > 0) nr += '<div class="kv"><span>เผื่องานสังสรรค์และนันทนาการ</span><b>' + baht(p.sc) + ' → ' + baht(p.sc * inflG) + '</b></div>';
+    nr += '<div class="kv"><span>รวมต่อเดือน (วันนี้ → ตอนอายุ ' + p.ret + ')</span><b>' + baht(R.totalToday) + ' → ' + baht(R.needRet) + '</b></div>';
+    $('r-need-rows').innerHTML = nr;
+    var incl = EXTRAS.filter(function (e) { return p.inc[e[0]]; }).map(function (e) { return e[1]; });
+    $('r-inc').textContent = incl.length ? incl.join(', ') + ' คุณบอกว่ารวมอยู่ในเงินที่ใส่ไว้แล้ว จึงไม่ได้บวกเพิ่ม' : '';
+    $('r-inc').hidden = !incl.length;
+    $('r-assume').textContent = 'คำนวณจากเงินเฟ้อ ' + Math.round(p.inf * 100) + '% ต่อปี' + (p.hc > 0 ? ' (ค่ารักษาที่เผื่อเพิ่มใช้ ' + Math.round(p.mi * 100) + '%)' : '') + ' ผลตอบแทนระหว่างออม ' + Math.round(p.rPre * 100) + '% ต่อปี และ ' + Math.round(POST_RET * 100) + '% ต่อปีหลังเกษียณ ถ้าไม่ได้เผื่อค่ารักษาพยาบาลก้อนใหญ่ไว้ ควรมีประกันสุขภาพหรือเงินสำรองแยกต่างหาก' + (anyApprox() ? ' เงินเก็บ เงินออม หรือรายได้ประจำที่เลือกเป็นช่วง คำนวณจากค่ากลางของช่วงนั้น จึงเป็นค่าประมาณ' : '');
+
+    var rows = '';
+    rows += '<div class="kv"><span>เงินที่แผนปัจจุบันจะมีตอนอายุ ' + p.ret + '</span><b>' + money(R.fv) + '</b></div>';
+    rows += '<div class="kv"><span>เงินก้อนที่ควรมี</span><b>' + money(R.nest) + '</b></div>';
+    rows += '<div class="kv"><span>ส่วนที่ยังขาด</span><b>' + (R.gap > 0 ? money(R.gap) : 'ไม่ขาด') + '</b></div>';
+    $('r-rows').innerHTML = rows;
+
+    var cv = $('r-cover');
+    if (R.nest <= 0) { cv.hidden = true; } else {
+      cv.hidden = false;
+      cv.className = 'callout ' + (R.coverPct >= 100 ? 'ok' : 'warn');
+      cv.textContent = R.coverPct >= 100 ? 'แผนปัจจุบันของคุณรองรับเงินก้อนที่ต้องมีได้ครบตามสมมติฐานนี้' : 'แผนปัจจุบันของคุณรองรับได้ราว ' + Math.floor(R.coverPct) + '% ของเงินก้อนที่ควรมี';
+    }
+    var ls = $('r-last');
+    if (R.nest <= 0) { ls.hidden = true; } else if (R.lastAge >= p.life - 0.5) {
+      ls.hidden = false; ls.className = 'callout ok'; ls.textContent = 'เงินที่มีอยู่ ใช้ตามที่ตั้งใจได้ถึงอายุ ' + p.life + ' ตามสมมติฐานนี้';
+    } else {
+      ls.hidden = false; ls.className = 'callout warn';
+      var la = Math.round(R.lastAge);
+      ls.textContent = 'ถ้าใช้เดือนละ ' + baht(R.totalToday) + ' (เงินวันนี้) ตามที่ตั้งใจ เงินที่มีอยู่จะพอใช้ถึงอายุประมาณ ' + la + ' ปี หลังจากนั้นจะไม่มีเงินใช้ต่ออีกราว ' + Math.max(1, p.life - la) + ' ปี';
+    }
+
+    var gc = $('r-gap-card');
+    if (R.gap <= 0) { gc.hidden = true; }
+    else {
+      gc.hidden = false;
+      $('r-gap-title').textContent = 'ถ้าอยากให้ถึงตามที่ตั้งใจ ต้องทำอย่างไร';
+      var g = '<div class="kv"><span>ตอนนี้ออมอยู่เดือนละ</span><b>' + baht(p.mon) + '</b></div>';
+      g += '<div class="kv"><span>ต้องออมเพิ่มอีกเดือนละ</span><b>' + baht(R.extra) + '</b></div>';
+      g += '<div class="kv"><span>รวมแล้วเดือนละ</span><b>' + baht(p.mon + R.extra) + '</b></div>';
+      $('r-gap-rows').innerHTML = g;
+      var dl = $('r-delay');
+      if (R.delay >= 1 && R.extraLate > R.extra) {
+        dl.hidden = false; dl.className = 'callout warn';
+        dl.textContent = 'ถ้ารอไปอีก ' + R.delay + ' ปีค่อยเริ่มออมเพิ่ม จะต้องออมเพิ่มเดือนละราว ' + baht(R.extraLate) + ' มากกว่าเริ่มวันนี้ ' + baht(R.extraLate - R.extra) + ' ต่อเดือน';
+      } else dl.hidden = true;
+    }
+
+    var tools = [];
+    tools.push('<b>ออมและลงทุนเอง:</b> กองทุนรวมหรือบัญชีเงินออมที่ตั้งหักอัตโนมัติทุกเดือน เป็นพื้นฐานที่ยืดหยุ่นที่สุด ผลตอบแทนไม่แน่นอน');
+    tools.push('<b>กองทุนสำรองเลี้ยงชีพและกองทุนเพื่อการเกษียณ:</b> บางแบบลดหย่อนภาษีได้ตามเงื่อนไขที่กำหนด และมักมีข้อจำกัดเรื่องการถอนก่อนเวลา');
+    tools.push('<b>ประกันบำนาญ:</b> ได้เงินเป็นงวดตามที่ตกลง เหมาะกับคนที่อยากให้มีรายได้ประจำหลังเกษียณ แต่เงินที่ใส่เข้าไปมักยืดหยุ่นน้อยกว่า และควรอ่านเงื่อนไขให้ครบก่อน');
+    $('r-tools').innerHTML = tools.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
+
+  function summary(R) {
+    var p = R.p, L = [];
+    L.push('ผลจากเครื่องมือ "หลังเกษียณอยากได้เงินกี่บาท?"');
+    L.push('อายุ ' + p.age + ' อยากเกษียณตอนอายุ ' + p.ret + ' วางแผนให้เงินพอใช้ถึงอายุ ' + p.life);
+    var ex = [];
+    if (p.hc > 0) ex.push('เผื่อค่ารักษา ' + baht(p.hc)); if (p.tv > 0) ex.push('เผื่อท่องเที่ยว ' + baht(p.tv)); if (p.sc > 0) ex.push('เผื่อสังสรรค์/นันทนาการ ' + baht(p.sc));
+    L.push('อยากมีใช้เดือนละ ' + baht(p.spend) + (ex.length ? ' + ' + ex.join(' + ') : '') + ' (เงินวันนี้) · รวม ' + baht(R.totalToday) + ' · เมื่อเกษียณเท่ากับเดือนละราว ' + baht(R.needRet));
+    L.push('เงินที่เก็บไว้ ' + baht(p.sav) + ' · ออมอยู่เดือนละ ' + baht(p.mon) + (p.pen > 0 ? ' · รายได้ประจำหลังเกษียณ ' + baht(p.pen) + '/เดือน' : ''));
+    if (anyApprox()) L.push('หมายเหตุ: เงินเก็บ/เงินออม/รายได้ประจำบางข้อเลือกเป็นช่วง ใช้ค่ากลางของช่วงคำนวณ');
+    L.push('สมมติฐาน: เงินเฟ้อ ' + Math.round(p.inf * 100) + '%' + (p.hc > 0 ? ' (ค่ารักษา ' + Math.round(p.mi * 100) + '%)' : '') + ' · ผลตอบแทนระหว่างออม ' + Math.round(p.rPre * 100) + '%');
+    L.push('เงินก้อนที่ควรมี ' + money(R.nest) + ' · แผนปัจจุบันจะมี ' + money(R.fv) + (R.nest > 0 ? ' (ราว ' + Math.floor(R.coverPct) + '%)' : ''));
+    if (R.gap > 0) L.push('ต้องออมเพิ่มอีกเดือนละราว ' + baht(R.extra) + ' · เงินที่มีพอใช้ถึงอายุประมาณ ' + Math.round(R.lastAge));
+    else L.push('แผนปัจจุบันรองรับตามสมมติฐานนี้');
+    return L.join('\n');
+  }
+
+  $('go').addEventListener('click', function () { show(1); });
+  document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-back')); }); });
+  document.querySelectorAll('[data-next]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = +b.getAttribute('data-next');
+      if (n === 1 && !valid1()) return;
+      if (n === 2 && !valid2()) return;
+      if (n === 3) { /* ช่องเว้นว่างได้ */ }
+      if (n === 3) $('miBox').hidden = !(radio('hc') === 'add' && num('hcAmt') > 0);
+      show(n + 1);
+    });
+  });
+
+  $('calc').addEventListener('click', function () {
+    last = compute(); render(last);
+    steps.forEach(function (s) { $(s).hidden = true; });
+    $('res').hidden = false;
+    var lis = $('dots').children; for (var k = 0; k < lis.length; k++) lis[k].className = 'on';
+    window.scrollTo(0, 0);
+  });
+
+  $('again').addEventListener('click', function () { show(1); });
+
+  $('send').addEventListener('click', function () {
+    if (!last) return;
+    var full = 'สวัสดีครับ ขอคุยเรื่องแผนเงินหลังเกษียณครับ\n\n' + summary(last);
+    try { navigator.clipboard.writeText(full).catch(function () {}); } catch (e) {}
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { window.location.href = LINE_MSG + encodeURIComponent(full); }
+    else { window.open(LINE_ADD, '_blank', 'noopener'); toast('คัดลอกสรุปแล้ว วางในแชท LINE ได้เลย'); }
+  });
+
+  window.__retire = { calc: calc };
+  show(0);
+})();
+</script>
+</body>
+</html>
