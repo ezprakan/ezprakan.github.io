@@ -278,6 +278,8 @@ body {
 .contact-input { width: 100%; box-sizing: border-box; border: 2px solid #e5e7eb; border-radius: 12px; padding: 13px 16px; font-size: 15px; font-family: 'Prompt', sans-serif; color: #0F0F0F; outline: none; transition: border-color .18s; background: #fff; }
 .contact-input:focus { border-color: #D31145; }
 .contact-input::placeholder { color: #bbb; }
+.contact-input.invalid { border-color: #D31145; background: #fff5f7; }
+.contact-err { color: #D31145; font-size: 13px; margin-top: 6px; line-height: 1.5; }
 .contact-skip { background: none; border: none; color: #aaa; font-size: 13px; cursor: pointer; margin-top: 4px; font-family: 'Prompt', sans-serif; padding: 4px; }
 
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
@@ -344,7 +346,8 @@ body {
       </div>
       <div class="contact-field">
         <label class="contact-label">เบอร์โทรศัพท์</label>
-        <input id="inputPhone" class="contact-input" type="tel" placeholder="เช่น 081-234-5678" maxlength="20">
+        <input id="inputPhone" class="contact-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 081-234-5678" maxlength="16" oninput="phoneInput(this)">
+        <div id="phoneErr" class="contact-err" role="alert" hidden></div>
       </div>
     </div>
     <p class="contact-note">🔒 ชื่อและเบอร์จะถูกส่งให้ที่ปรึกษาก็ต่อเมื่อคุณกดส่งผลและติ๊กยินยอมในตอนท้ายเท่านั้น</p>
@@ -1037,9 +1040,40 @@ function pushConsentedLead(){
     setTimeout(() => document.getElementById('inputName').focus(), 300);
   }
 
+  // เบอร์มือถือไทย: 10 หลัก ขึ้นต้น 06/08/09 (รับ +66 / 66 นำหน้าได้ แล้วแปลงเป็น 0)
+  function normalizeThaiMobile(raw){
+    let d = String(raw||'').replace(/[^0-9+]/g,'');
+    if (d.startsWith('+66')) d = '0' + d.slice(3);
+    else if (/^66\d{9}$/.test(d)) d = '0' + d.slice(2);
+    d = d.replace(/\D/g,'');
+    return /^0[689]\d{8}$/.test(d) ? d : null;
+  }
+  function phoneInput(el){
+    el.value = el.value.replace(/[^0-9+\-\s]/g,'');
+    el.classList.remove('invalid');
+    const e = document.getElementById('phoneErr'); if (e) e.hidden = true;
+  }
+  function showPhoneErr(msg){
+    const el = document.getElementById('inputPhone'), e = document.getElementById('phoneErr');
+    el.classList.add('invalid'); e.textContent = msg; e.hidden = false; el.focus();
+  }
+
   function goToQuiz() {
+    const rawPhone = (document.getElementById('inputPhone').value || '').trim();
+    let phone = '';
+    if (rawPhone) {
+      const n = normalizeThaiMobile(rawPhone);
+      if (!n) {
+        const digits = rawPhone.replace(/\D/g,'').length;
+        showPhoneErr(digits < 10 ? 'เบอร์ขาดไปค่ะ ต้องมี 10 หลัก เช่น 081-234-5678'
+                   : digits > 10 ? 'เบอร์เกิน 10 หลักค่ะ กรุณาตรวจอีกครั้ง'
+                   : 'เบอร์มือถือต้องขึ้นต้นด้วย 06, 08 หรือ 09 ค่ะ');
+        return;
+      }
+      phone = n.slice(0,3)+'-'+n.slice(3,6)+'-'+n.slice(6);
+    }
     userName  = (document.getElementById('inputName').value || '').trim();
-    userPhone = (document.getElementById('inputPhone').value || '').trim();
+    userPhone = phone;
     startQuiz();
   }
 
