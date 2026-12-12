@@ -986,25 +986,26 @@ function sendToSheet(fields){
     if(fields[k]!=null) params.append(SHEET_CONFIG.entries[k], fields[k]);
   });
   params.append('fvv','1'); params.append('pageHistory','0');
-  // วิธีที่ 1: fetch no-cors
+  // ส่งทางเดียวเพื่อไม่ให้ซ้ำ: fetch no-cors ก่อน ถ้าล้มเหลวค่อยใช้ฟอร์มซ่อนผ่าน iframe เป็นตัวสำรอง
+  function viaIframe(){
+    try{
+      const ifr=document.createElement('iframe');
+      ifr.name='gf_'+Date.now(); ifr.style.display='none';
+      document.body.appendChild(ifr);
+      const f=document.createElement('form');
+      f.action=base; f.method='POST'; f.target=ifr.name;
+      params.forEach((v,k)=>{
+        const i=document.createElement('input');
+        i.type='hidden'; i.name=k; i.value=v;
+        f.appendChild(i);
+      });
+      document.body.appendChild(f); f.submit();
+      setTimeout(()=>{ f.remove(); ifr.remove(); }, 4000);
+    }catch(e){}
+  }
   try{
-    fetch(base,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()});
-  }catch(e){}
-  // วิธีที่ 2: ฟอร์มซ่อนยิงผ่าน iframe (สำรอง)
-  try{
-    const ifr=document.createElement('iframe');
-    ifr.name='gf_'+Date.now(); ifr.style.display='none';
-    document.body.appendChild(ifr);
-    const f=document.createElement('form');
-    f.action=base; f.method='POST'; f.target=ifr.name;
-    params.forEach((v,k)=>{
-      const i=document.createElement('input');
-      i.type='hidden'; i.name=k; i.value=v;
-      f.appendChild(i);
-    });
-    document.body.appendChild(f); f.submit();
-    setTimeout(()=>{ f.remove(); ifr.remove(); }, 4000);
-  }catch(e){}
+    fetch(base,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()}).catch(viaIframe);
+  }catch(e){ viaIframe(); }
 }
 function leadFields(withContact){
   const p=currentProfile;
@@ -1017,13 +1018,6 @@ function leadFields(withContact){
     result:(segName?('['+segName+'] '):'')+prim+(sec?(' + '+sec):''),
     details:buildSummaryText(p, withContact)
   };
-}
-// จบควิซ → บันทึกแบบไม่ระบุตัวตน (ไม่มีชื่อ/เบอร์) เพื่อนับจำนวนคนทำจบ
-function pushLead(){
-  if(leadSent || !currentProfile) return;
-  leadSent=true;
-  const f=leadFields(false);
-  sendToSheet({quiz:'วิเคราะห์แผน AIA (ไม่ระบุตัวตน)', name:f.name, phone:f.phone, result:f.result, details:f.details});
 }
 // ผู้ใช้ติ๊กยินยอมและกดส่งผล → บันทึกพร้อมชื่อ/เบอร์
 let consentLeadSent = false;
@@ -1266,7 +1260,7 @@ function buildResult(){
 
   showScreen('sc-result');
   currentProfile = p;
-  pushLead();   // จบควิซ → ส่งผล (ชื่อ/เบอร์/แผนที่แนะนำ/รายละเอียด) เข้า Sheet อัตโนมัติ
+  // ไม่ส่งข้อมูลเข้า Sheet ตอนจบควิซ — ส่งเฉพาะเมื่อผู้ใช้ติ๊กยินยอมและกดส่งผล (pushConsentedLead)
 
 }
 
