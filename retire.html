@@ -84,6 +84,24 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2B2320;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;max-width:90vw;z-index:20}
 @media (max-width:360px){.row2{grid-template-columns:1fr}.big{font-size:38px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* ===== EZ lead box (ใช้ร่วมทุกควิซ) ===== */
+.ez-box{margin-top:22px;text-align:left;font-family:inherit}
+.ez-box [hidden]{display:none!important}
+.ez-title{font-size:17px;font-weight:600;margin:0 0 4px;color:inherit}
+.ez-sub{font-size:14px;line-height:1.6;opacity:.75;margin:0 0 12px}
+.ez-l{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+.ez-in{width:100%;box-sizing:border-box;min-height:50px;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:17px;font-family:inherit;background:#fff;color:#0F0F0F}
+.ez-in:focus{outline:none;border-color:#D31145;box-shadow:0 0 0 3px #F7B5C4}
+.ez-in.bad{border-color:#D31145;background:#fff5f7}
+.ez-err{color:#D31145;font-size:14px;line-height:1.5;margin-top:6px}
+.ez-consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 12px;padding:12px;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;font-size:13px;line-height:1.6;color:#374151;cursor:pointer}
+.ez-consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#06C755}
+.ez-send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:16px;background:#06C755;color:#fff;font-size:17px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(5,150,74,.25);box-sizing:border-box}
+.ez-send:disabled{background:#cbd5d1;box-shadow:none;cursor:not-allowed}
+.ez-done{margin-top:12px;padding:14px;border-radius:12px;background:#E6F4EC;color:#1B7F46;font-size:15px;line-height:1.7}
+.ez-done a{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;border-radius:14px;background:#06C755;color:#fff;font-weight:600;text-decoration:none}
+.ez-lineonly{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:#6b7280;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -98,7 +116,7 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
     <h1>หลังเกษียณอยากได้เงินกี่บาท?</h1>
     <p class="sub">ลองดูว่าถ้าอยากใช้ชีวิตหลังเกษียณแบบที่ตั้งใจไว้ ต้องมีเงินก้อนเท่าไร ตอนนี้ที่เก็บอยู่ไปได้ถึงไหน และต้องออมเพิ่มเดือนละเท่าไร</p>
     <div class="btns"><button class="btn" id="go" type="button">เริ่มเลย</button></div>
-    <p class="note">ไม่ต้องกรอกชื่อหรือเบอร์โทร ข้อมูลที่กรอกอยู่ในเครื่องคุณเท่านั้น จะส่งให้ที่ปรึกษาก็ต่อเมื่อคุณกดปุ่มเองตอนท้าย</p>
+    <p class="note">ไม่ต้องกรอกชื่อหรือเบอร์โทรเพื่อคำนวณ ตัวเลขที่กรอกอยู่ในเครื่องคุณเท่านั้น จะส่งให้ที่ปรึกษาก็ต่อเมื่อคุณกรอกช่องติดต่อ ติ๊กยินยอม แล้วกดส่งตอนท้ายเอง</p>
   </section>
 
   <!-- step 1 -->
@@ -262,13 +280,140 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
     <section class="card closing">
       <p class="big2">ตัวเลขนี้ไม่ได้มีไว้ให้ตกใจ<br>แต่มีไว้ให้รู้ว่าควรเริ่มตรงไหน</p>
       <p class="sub">ส่งผลนี้ให้ผมทาง LINE แล้วเรามาดูกันว่าแผนของคุณควรเริ่มจากส่วนไหนก่อน ฟรี ไม่มีข้อผูกมัด</p>
-      <div class="btns"><button class="btn line" type="button" id="send">ส่งผลให้ที่ปรึกษาทาง LINE</button></div>
+      <div class="ez-box" id="ezBox">
+  <p class="ez-title">ให้ที่ปรึกษาติดต่อกลับ</p>
+  <p class="ez-sub">กรอกชื่อและเบอร์ แล้วกดส่ง ผลนี้จะถึงที่ปรึกษาและเปิดแชท LINE ให้ส่งต่อได้เลย</p>
+  <label class="ez-l" for="ezName">ชื่อ</label>
+  <input id="ezName" class="ez-in" type="text" maxlength="60" autocomplete="name" placeholder="เช่น สมชาย ใจดี">
+  <label class="ez-l" for="ezPhone">เบอร์โทรศัพท์ (มือถือ 10 หลัก)</label>
+  <input id="ezPhone" class="ez-in" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="เช่น 081-234-5678">
+  <div class="ez-err" id="ezErr" role="alert" hidden></div>
+  <label class="ez-consent" for="ezConsent">
+    <input type="checkbox" id="ezConsent">
+    <span>ข้าพเจ้ายินยอมให้ สมเดช ลักขณาศิริวัตร (ที่ปรึกษาการเงินและตัวแทนประกันชีวิต AIA ภายใต้ชื่อ "ประกันย่อยง่าย") เก็บ ใช้ และเปิดเผยข้อมูลที่ข้าพเจ้ากรอก (ชื่อ เบอร์โทร) และผลแบบสอบถามนี้ เพื่อติดต่อกลับและให้คำปรึกษาเรื่องประกัน ข้าพเจ้าถอนความยินยอมได้ทุกเมื่อโดยแจ้งทาง LINE @ezprakan หากไม่ติ๊ก ผลของคุณจะไม่ถูกส่งให้ใคร</span>
+  </label>
+  <button type="button" class="ez-send" id="ezSend" disabled>💬 ส่งผลให้ที่ปรึกษา</button>
+  <div class="ez-done" id="ezDone" hidden></div>
+  <button type="button" class="ez-lineonly" id="ezLineOnly">ไม่อยากให้เบอร์ ส่งผลทาง LINE อย่างเดียว</button>
+</div>
       <div class="btns" style="margin-top:12px"><button class="btn ghost" type="button" id="again" style="flex:1">ลองใหม่ด้วยตัวเลขอื่น</button></div>
       <p class="note">ผลนี้เป็นการประมาณการเบื้องต้นจากตัวเลขและสมมติฐานที่คุณเลือก ไม่ใช่คำแนะนำทางการเงินหรือการวางแผนเฉพาะบุคคล ผลตอบแทนและเงินเฟ้อจริงอาจต่างจากที่สมมติไว้</p>
     </section>
   </div>
 </div></div>
 <div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===== EZ lead core (ใช้ร่วมทุกควิซ): ชื่อ/เบอร์ + ยินยอม PDPA → Google Form เดียวกัน → LINE OA ===== */
+window.EZ = (function () {
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdxD-Cf4JoAKVA2LY2YIB1_Dy_MElcvWXAHo8F3B4v_ovGmAg/formResponse';
+  var E = { quiz: 'entry.344283950', name: 'entry.1516621511', phone: 'entry.1880871949', result: 'entry.1723230389', details: 'entry.824072131' };
+  var LINE_ADD = 'https://lin.ee/B29OOa0';
+  var LINE_MSG = 'https://line.me/R/oaMessage/%40ezprakan/?';
+  var cfg = null, sent = false;
+  function $(id) { return document.getElementById(id); }
+  function isMobile() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+
+  // เบอร์มือถือไทย 10 หลัก ขึ้นต้น 06/08/09 (รับ +66/66 นำหน้า) → คืน '0812345678' หรือ null
+  function normPhone(raw) {
+    var d = String(raw || '').replace(/[^0-9+]/g, '');
+    if (d.indexOf('+66') === 0) d = '0' + d.slice(3);
+    else if (/^66\d{9}$/.test(d)) d = '0' + d.slice(2);
+    d = d.replace(/\D/g, '');
+    return /^0[689]\d{8}$/.test(d) ? d : null;
+  }
+  function fmtPhone(n) { return n.slice(0, 3) + '-' + n.slice(3, 6) + '-' + n.slice(6); }
+  function phoneProblem(raw) {
+    if (!String(raw || '').trim()) return 'กรอกเบอร์โทรด้วยค่ะ จะได้ติดต่อกลับได้';
+    if (normPhone(raw)) return '';
+    var n = String(raw).replace(/\D/g, '').length;
+    return n < 10 ? 'เบอร์ขาดไปค่ะ ต้องมี 10 หลัก เช่น 081-234-5678'
+         : n > 10 ? 'เบอร์เกิน 10 หลักค่ะ กรุณาตรวจอีกครั้ง'
+         : 'เบอร์มือถือต้องขึ้นต้นด้วย 06, 08 หรือ 09 ค่ะ';
+  }
+
+  // ส่งเข้า Google Form ทางเดียว (sendBeacon ส่งต่อให้แม้หน้าเปลี่ยนไป LINE) ไม่ซ้ำ
+  function sheet(f) {
+    var p = new URLSearchParams();
+    Object.keys(E).forEach(function (k) { if (f[k] != null) p.append(E[k], f[k]); });
+    p.append('fvv', '1'); p.append('pageHistory', '0');
+    var ok = false;
+    try { if (navigator.sendBeacon) ok = navigator.sendBeacon(FORM, p); } catch (e) {}
+    if (!ok) {
+      try {
+        fetch(FORM, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
+        ok = true;
+      } catch (e) {}
+    }
+    return ok;
+  }
+  function copy(t) { try { navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {} }
+  function build(name, phone) {
+    var d = cfg.get(name, phone) || {};
+    var text = (cfg.greeting || 'สวัสดีครับ ขอปรึกษาครับ') + '\n\n' + (d.summary || '');
+    if (name) text += '\n\n👤 ชื่อ: ' + name;
+    if (phone) text += '\n📱 เบอร์: ' + phone;
+    return { text: text, result: d.result || '', details: d.summary || '' };
+  }
+  function openLine(text) {
+    copy(text);
+    if (isMobile()) { window.location.href = LINE_MSG + encodeURIComponent(text); return true; }
+    return false;
+  }
+  function err(msg, which) {
+    var e = $('ezErr'); e.textContent = msg; e.hidden = !msg;
+    $('ezName').classList.toggle('bad', which === 'name');
+    $('ezPhone').classList.toggle('bad', which === 'phone');
+    var t = which === 'name' ? $('ezName') : which === 'phone' ? $('ezPhone') : null; if (t) t.focus();
+  }
+  function toggle() { $('ezSend').disabled = sent || !$('ezConsent').checked; }
+
+  function submit() {
+    if (!cfg || sent || !$('ezConsent').checked) return;
+    var name = ($('ezName').value || '').trim();
+    if (name.length < 2) { err('ใส่ชื่อด้วยค่ะ', 'name'); return; }
+    var pp = phoneProblem($('ezPhone').value);
+    if (pp) { err(pp, 'phone'); return; }
+    err('');
+    var phone = fmtPhone(normPhone($('ezPhone').value));
+    $('ezPhone').value = phone;
+    var b = build(name, phone);
+    sent = true; toggle();
+    sheet({ quiz: cfg.quiz + ' (ยินยอมให้ติดต่อ)', name: name, phone: phone, result: b.result, details: b.details });
+    var done = $('ezDone');
+    done.hidden = false;
+    done.innerHTML = '';
+    done.appendChild(document.createTextNode('ส่งผลให้ที่ปรึกษาแล้ว ✓ จะติดต่อกลับที่ ' + phone));
+    $('ezSend').textContent = '✅ ส่งแล้ว';
+    if (!openLine(b.text)) {
+      done.appendChild(document.createElement('br'));
+      done.appendChild(document.createTextNode('คัดลอกสรุปไว้แล้ว กดปุ่มด้านล่างเพื่อเปิด LINE แล้ววางในแชท'));
+      var a = document.createElement('a'); a.href = LINE_ADD; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'เปิด LINE OA';
+      done.appendChild(a);
+    }
+  }
+  function lineOnly() {
+    if (!cfg) return;
+    var b = build('', '');
+    if (!openLine(b.text)) window.open(LINE_ADD, '_blank', 'noopener');
+  }
+  function bind(c) {
+    cfg = c; sent = false;
+    $('ezPhone').addEventListener('input', function () { this.value = this.value.replace(/[^0-9+\-\s]/g, ''); $('ezErr').hidden = true; this.classList.remove('bad'); });
+    $('ezName').addEventListener('input', function () { $('ezErr').hidden = true; this.classList.remove('bad'); });
+    $('ezConsent').addEventListener('change', toggle);
+    $('ezSend').addEventListener('click', submit);
+    $('ezLineOnly').addEventListener('click', lineOnly);
+    toggle();
+  }
+  function reset() {
+    sent = false; $('ezConsent').checked = false; $('ezDone').hidden = true; $('ezErr').hidden = true;
+    $('ezSend').textContent = '💬 ส่งผลให้ที่ปรึกษา'; toggle();
+  }
+  function prefill(n, p) { if (n) $('ezName').value = n; if (p) $('ezPhone').value = p; }
+  return { bind: bind, reset: reset, prefill: prefill, normPhone: normPhone, phoneProblem: phoneProblem };
+})();
+</script>
 
 <script>
 (function () {
@@ -501,14 +646,15 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
     window.scrollTo(0, 0);
   });
 
-  $('again').addEventListener('click', function () { show(1); });
+  $('again').addEventListener('click', function () { EZ.reset(); show(1); });
 
-  $('send').addEventListener('click', function () {
-    if (!last) return;
-    var full = 'สวัสดีครับ ขอคุยเรื่องแผนเงินหลังเกษียณครับ\n\n' + summary(last);
-    try { navigator.clipboard.writeText(full).catch(function () {}); } catch (e) {}
-    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { window.location.href = LINE_MSG + encodeURIComponent(full); }
-    else { window.open(LINE_ADD, '_blank', 'noopener'); toast('คัดลอกสรุปแล้ว วางในแชท LINE ได้เลย'); }
+  EZ.bind({
+    quiz: 'เกษียณ',
+    greeting: 'สวัสดีครับ ขอคุยเรื่องแผนเงินหลังเกษียณครับ',
+    get: function () {
+      var R = last; if (!R) return { summary: '', result: '' };
+      return { summary: summary(R), result: 'เงินก้อนที่ควรมี ' + money(R.nest) + ' · แผนปัจจุบันจะมี ' + money(R.fv) };
+    }
   });
 
   window.__retire = { calc: calc };

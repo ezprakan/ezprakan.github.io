@@ -572,7 +572,7 @@ textarea.sumtext{ font:inherit; font-size:14px; font-weight:400; width:100%; min
       </div>
       <div class="sendbox" id="send-yes" hidden>
         <label class="fl" for="leadName"><span>ชื่อ</span><input id="leadName" type="text" maxlength="60" autocomplete="name" placeholder="เช่น สมชาย ใจดี"></label>
-        <label class="fl" for="leadPhone"><span>เบอร์โทร</span><input id="leadPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="เช่น 081-234-5678"></label>
+        <label class="fl" for="leadPhone"><span>เบอร์โทร</span><input id="leadPhone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="เช่น 081-234-5678" oninput="this.value=this.value.replace(/[^0-9+\-\s]/g,'')"></label>
         <label class="check sm" for="leadConsent"><input type="checkbox" id="leadConsent"> ยินยอมให้ส่งชื่อ เบอร์ และผลคำนวณนี้ให้ตัวแทน เพื่อติดต่อกลับเรื่องแผนภาษีเท่านั้น</label>
         <p class="fb bad" id="leadErr" hidden></p>
         <button class="btn" type="button" id="btn-send">ส่งผลให้ตัวแทน</button>
@@ -1349,10 +1349,11 @@ if (typeof module !== 'undefined') module.exports = { RULES: RULES, compute: com
     if (ph.indexOf('66') === 0 && ph.length === 11) ph = '0' + ph.slice(2);
     const err = [];
     if (name.length < 2) err.push('ใส่ชื่อ');
-    if (!/^0\d{8,9}$/.test(ph)) err.push('เบอร์ 9–10 หลัก');
+    if (!/^0[689]\d{8}$/.test(ph)) err.push('เบอร์มือถือ 10 หลัก ขึ้นต้น 06/08/09');
     if (!$('leadConsent').checked) err.push('ติ๊กยินยอม');
     if (err.length) { fb('leadErr', 'ยังส่งไม่ได้: ' + err.join(' · '), 'bad'); return; }
     fb('leadErr', '');
+    ph = ph.slice(0, 3) + '-' + ph.slice(3, 6) + '-' + ph.slice(6);
     const c = lastC, R = lastR, btn = $('btn-send');
     btn.disabled = true; btn.textContent = 'กำลังส่ง…';
     const result = 'ภาษี ' + baht(c.tax) + ' · ขั้น ' + pct(c.rate) + ' · ลดหย่อนแล้ว ' + baht(c.deductions + c.donations) + ' · เติมได้อีก ' + baht(R.room) + (R.keys.length ? ' · ที่เลือก เหลือภาษี ' + baht(R.combo.taxAfter) : '');
