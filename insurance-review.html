@@ -243,13 +243,26 @@ footer a{color:#C9BCB4;}
       <div class="fld"><label for="rvCount">จำนวนกรมธรรม์โดยประมาณ</label>
         <select id="rvCount"><option>1 ฉบับ</option><option>2–3 ฉบับ</option><option>4 ฉบับขึ้นไป</option><option>ไม่แน่ใจ</option></select></div>
       <div class="fld"><label for="rvComp">บริษัทที่ทำไว้ (ไม่บังคับ)</label><input id="rvComp" type="text" placeholder="ทุกบริษัทได้"></div>
+      <div class="fld"><label>ให้ติดต่อกลับเมื่อไหร่ (ไม่บังคับ)</label>
+        <select id="rvDay" aria-label="วันที่สะดวก"><option value="วันไหนก็ได้">วันไหนก็ได้</option></select>
+        <div class="checks" style="margin-top:8px" id="rvSlots">
+          <label><input type="radio" name="slot" value="เวลาไหนก็ได้" checked>เวลาไหนก็ได้</label>
+          <label><input type="radio" name="slot" value="เช้า 09:00–12:00">เช้า 09–12</label>
+          <label><input type="radio" name="slot" value="บ่าย 13:00–17:00">บ่าย 13–17</label>
+          <label><input type="radio" name="slot" value="เย็น 18:00–20:00">เย็น 18–20</label>
+        </div>
+        <div class="checks" style="margin-top:8px">
+          <label><input type="radio" name="via" value="โทรกลับ" checked>โทรกลับ</label>
+          <label><input type="radio" name="via" value="ทักไลน์">ทักไลน์</label>
+        </div>
+        <div class="small" style="margin-top:6px">เป็นการแจ้งช่วงเวลาที่สะดวก ผมจะยืนยันเวลากับคุณอีกครั้งทางไลน์หรือโทร</div></div>
       <label class="consent"><input id="rvConsent" type="checkbox"><span>ข้าพเจ้ายินยอมให้ สมเดช ลักขณาศิริวัตร (ที่ปรึกษาการเงินและตัวแทนประกันชีวิต ภายใต้ชื่อ “ประกันย่อยง่าย”) เก็บ ใช้ และเปิดเผยข้อมูลที่ข้าพเจ้ากรอก (ชื่อ เบอร์โทร ประเภทกรมธรรม์) เพื่อติดต่อกลับและตรวจกรมธรรม์ให้ ข้าพเจ้าถอนความยินยอมได้ทุกเมื่อโดยแจ้งทาง LINE @ezprakan หากไม่ติ๊ก ข้อมูลจะไม่ถูกส่งให้ใคร</span></label>
       <div class="ferr" id="rvErr" role="alert"></div>
       <button id="rvSend" class="cta-line fsend" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.55 7.39 8.35 8.03.32.07.77.21.88.49.1.25.07.64.03.9l-.14.85c-.04.25-.2.98.86.53 1.06-.45 5.7-3.36 7.78-5.75C21.1 13.88 22 12.11 22 10.13 22 5.64 17.52 2 12 2ZM8.09 12.6H6.11c-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.42h1.46c.29 0 .52.23.52.52 0 .29-.24.52-.52.52Zm2.03-.52c0 .29-.23.52-.52.52-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.94Zm4.76 0c0 .22-.14.42-.36.49-.05.02-.11.03-.16.03-.16 0-.31-.08-.41-.21l-2.02-2.75v2.44c0 .29-.23.52-.52.52-.29 0-.52-.23-.52-.52V8.14c0-.22.14-.42.36-.49.05-.02.11-.02.16-.02.16 0 .31.08.41.21l2.03 2.76V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.94Zm3.21-2.5c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.46v.94h1.46c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.98c-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52h1.98c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.46v.94h1.46Z"/></svg>ส่งข้อมูลและเปิดไลน์</button>
       <span class="cta-sub">ปุ่มจะกดได้เมื่อติ๊กยินยอม · ไม่ต้องการกรอกก็ทักไลน์ตรง ๆ ได้ที่ @ezprakan</span>
     </div>
     <div class="fdone" id="rvDone" hidden>
-      <b>ส่งข้อมูลเรียบร้อย</b><br>ถ้าไลน์ไม่ได้เปิดอัตโนมัติ ให้คัดลอกข้อความนี้ไปส่งในไลน์ @ezprakan
+      <b>ส่งข้อมูลเรียบร้อย</b><br><b>ขั้นต่อไป:</b> ในแชตไลน์ @ezprakan ส่งภาพกรมธรรม์ (ตารางกรมธรรม์ 1–2 หน้าแรก) หรือภาพแคปหน้าจอแอปประกันของคุณ ก่อนส่งให้ปิดเลขบัตรประชาชนและเลขบัญชีด้วย<br><br>ถ้าไลน์ไม่ได้เปิดอัตโนมัติ ให้คัดลอกข้อความนี้ไปส่งในไลน์
       <textarea id="rvMsg" readonly rows="4" style="width:100%;margin-top:10px;font-family:'Sarabun';font-size:15px;padding:10px;border-radius:10px;border:1px solid #CBE7D2"></textarea>
       <button id="rvCopy" class="btn2" type="button" style="margin-top:8px">คัดลอกข้อความ</button><br>
       <a id="rvLink" class="cta-line" href="https://lin.ee/B29OOa0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.55 7.39 8.35 8.03.32.07.77.21.88.49.1.25.07.64.03.9l-.14.85c-.04.25-.2.98.86.53 1.06-.45 5.7-3.36 7.78-5.75C21.1 13.88 22 12.11 22 10.13 22 5.64 17.52 2 12 2ZM8.09 12.6H6.11c-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.42h1.46c.29 0 .52.23.52.52 0 .29-.24.52-.52.52Zm2.03-.52c0 .29-.23.52-.52.52-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.94Zm4.76 0c0 .22-.14.42-.36.49-.05.02-.11.03-.16.03-.16 0-.31-.08-.41-.21l-2.02-2.75v2.44c0 .29-.23.52-.52.52-.29 0-.52-.23-.52-.52V8.14c0-.22.14-.42.36-.49.05-.02.11-.02.16-.02.16 0 .31.08.41.21l2.03 2.76V8.14c0-.29.23-.52.52-.52.29 0 .52.23.52.52v3.94Zm3.21-2.5c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.46v.94h1.46c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.98c-.29 0-.52-.23-.52-.52V8.14c0-.29.23-.52.52-.52h1.98c.29 0 .52.23.52.52 0 .29-.23.52-.52.52h-1.46v.94h1.46Z"/></svg>เปิดไลน์ @ezprakan</a>
@@ -275,6 +288,12 @@ footer a{color:#C9BCB4;}
   var $=function(i){return document.getElementById(i);};
   var nm=$('rvName'), ph=$('rvPhone'), cs=$('rvConsent'), sd=$('rvSend'), er=$('rvErr'), dn=$('rvDone'), lk=$('rvLink');
   var sent=false;
+  (function(){var sel=$('rvDay'),now=new Date();
+    for(var i=1;i<=7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),
+      t=d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'}), o=document.createElement('option');
+      o.value=t;o.textContent=t;sel.appendChild(o);}
+  })();
+  function radio(n){var x=document.querySelector('input[name='+n+']:checked');return x?x.value:'';}
   function normPhone(v){
     var d=(v||'').replace(/[^\d+]/g,'');
     if(d.indexOf('+66')===0) d='0'+d.slice(3); else if(d.indexOf('66')===0 && d.length===11) d='0'+d.slice(2);
@@ -301,7 +320,8 @@ footer a{color:#C9BCB4;}
     var phone=fmt(d);
     var types=checked('ptype').join(', ')||'ไม่ระบุ';
     var cnt=$('rvCount').value, comp=($('rvComp').value||'').trim()||'ไม่ระบุ';
-    var detail='ประเภทที่มี: '+types+' | จำนวนฉบับ: '+cnt+' | บริษัท: '+comp;
+    var appt=$('rvDay').value+' / '+radio('slot')+' / '+radio('via');
+    var detail='ประเภทที่มี: '+types+' | จำนวนฉบับ: '+cnt+' | บริษัท: '+comp+' | ให้ติดต่อกลับ: '+appt;
     var p=new URLSearchParams();
     p.append('entry.344283950','ตรวจกรมธรรม์ฟรี (ยินยอมให้ติดต่อ)');
     p.append('entry.1516621511',n);
