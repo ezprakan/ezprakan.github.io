@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-ez="plan">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -309,6 +309,7 @@ body {
 .ez-done a{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;border-radius:14px;background:#06C755;color:#fff;font-weight:600;text-decoration:none}
 .ez-lineonly{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:#6b7280;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer}
 </style>
+<link rel="stylesheet" href="/ez-ui.css">
 </head>
 <body>
 
@@ -387,7 +388,7 @@ body {
     <div class="q-part" id="qPart">ส่วนที่ 1 — ข้อมูลทั่วไป</div>
     <div class="q-row">
       <div class="q-text" id="qText"></div>
-      <div class="q-count" id="qCount"></div>
+      <div class="q-count" id="qCount" data-ez-bump></div>
     </div>
     <div class="q-hint" id="qHint"></div>
   </div>
@@ -398,7 +399,7 @@ body {
 </div>
 
 <!-- ════ RESULT ════ -->
-<div class="screen" id="sc-result">
+<div class="screen" id="sc-result" data-ez-skeleton="กำลังวิเคราะห์ผลของคุณ…">
   <div class="r-head">
     <div class="r-seg" id="rSeg">✨ ผลการวิเคราะห์</div>
     <div class="r-title" id="rTitle"></div>
@@ -412,7 +413,7 @@ body {
     <div id="rSecondary"></div>
     <button id="btnSendLine" class="btn-copy" onclick="sendToLINEWithCheck()">💬 ส่งผลให้ที่ปรึกษาทาง LINE</button>
     <div class="cta-row">
-      <button class="btn-restart" onclick="restart()">🔄 ทำใหม่</button>
+      <button class="btn-restart" data-ez-hold="กดค้างไว้ 1 วินาทีเพื่อเริ่มใหม่ (คำตอบจะถูกล้าง)" onclick="restart()">🔄 ทำใหม่</button>
     </div>
   </div>
 </div>
@@ -533,7 +534,7 @@ window.EZ = (function () {
     var phone = fmtPhone(normPhone($('ezPhone').value));
     $('ezPhone').value = phone;
     var b = build(name, phone);
-    sent = true; toggle();
+    sent = true; toggle(); if (window.EZUI) EZUI.sent($('ezSend'));
     sheet({ quiz: cfg.quiz + ' (ยินยอมให้ติดต่อ)', name: name, phone: phone, result: b.result, details: b.details });
     var done = $('ezDone');
     done.hidden = false;
@@ -1868,5 +1869,6 @@ function shareViaLINE() {
 </script>
 
 </div>
+<script src="/ez-ui.js" defer></script>
 </body>
 </html>

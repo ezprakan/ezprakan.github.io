@@ -1,0 +1,181 @@
+/* ez-ui.css — ประกันย่อยง่าย · ธีมขาวสะอาด แดงเฉพาะจุด + micro interactions
+   โหลดหลัง <style> ของแต่ละหน้า (ใส่ไว้ก่อน </head>) */
+
+:root{
+  --ez-red:#D31145; --ez-red-d:#A50D36; --ez-red-soft:#FCE9EE;
+  --ez-ink:#1F1B19; --ez-muted:#6E6966; --ez-bd:#E9E9EC; --ez-bg2:#F7F7F8;
+  --ez-ok:#1B7F46; --ez-ok-soft:#E8F5EE; --ez-bad:#C0123F; --ez-line:#06C755;
+  --ez-shadow:0 1px 2px rgba(20,20,30,.04),0 6px 20px rgba(20,20,30,.06);
+}
+
+/* =========================================================
+   1) ธีมขาวสะอาด ต่อหน้า (ตัวแปรของแต่ละหน้าชื่อไม่เหมือนกัน จึงแยกตาม data-ez)
+   ========================================================= */
+html[data-ez="index"]{ --cream:#FFFFFF; --peach:#F7F7F8; --peach-deep:#F1F1F3; --ink:#1F1B19; --muted:#77716D; }
+html[data-ez="index"] .hero .b1{ background:#F2F2F5; }
+html[data-ez="index"] .hero .b2{ background:var(--ez-red-soft); opacity:.6; }
+html[data-ez="index"] .about-card .b3{ background:#F0F0F3; }
+html[data-ez="index"] h1 .hl::after{ background:rgba(211,17,69,.14); opacity:1; }
+html[data-ez="index"] .htag, html[data-ez="index"] .lic{ border-color:var(--ez-bd); color:var(--ez-muted); }
+html[data-ez="index"] .pain{ background:var(--ez-bg2); border-color:var(--ez-bd); color:#4A4542; }
+html[data-ez="index"] .vitem, html[data-ez="index"] .step{ box-shadow:none; border:1px solid var(--ez-bd); }
+html[data-ez="index"] .qmain{ box-shadow:var(--ez-shadow); border:1px solid var(--ez-bd); }
+html[data-ez="index"] .about-card{ background:var(--ez-bg2); border-color:var(--ez-bd); }
+html[data-ez="index"] .tools{ background:#fff; }
+html[data-ez="index"] .final{ background:var(--ez-bg2); color:var(--ez-ink); border-top:1px solid var(--ez-bd); }
+html[data-ez="index"] .final h2{ color:var(--ez-ink); }
+html[data-ez="index"] .final p{ color:#4A4542; }
+html[data-ez="index"] .final .cta-sub{ color:var(--ez-muted); }
+html[data-ez="index"] .final .cta-sub b{ color:var(--ez-ink); }
+html[data-ez="index"] .final .followrow{ border-top-color:var(--ez-bd); }
+html[data-ez="index"] .final .ff{ color:var(--ez-muted); }
+html[data-ez="index"] .final .b4, html[data-ez="index"] .final .b5{ display:none; }
+html[data-ez="index"] .followrow{ border-top-color:var(--ez-bd); }
+html[data-ez="index"] .sbtn{ background:#fff; color:var(--ez-ink); border:1px solid var(--ez-bd); }
+html[data-ez="index"] .sbtn:hover{ background:var(--ez-bg2); }
+
+html[data-ez="value"], html[data-ez="retire"]{
+  --bg:#F7F7F8; --soft:#F3F3F5; --line:#E6E6EA; --ink:#1F1B19; --ink2:#5E5956;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 8px 22px rgba(20,20,30,.06);
+}
+html[data-ez="plan"]{ --bg:#F7F7F8; --red:#D31145; --red-dark:#A50D36; }
+html[data-ez="check"] body{ background:var(--ez-bg2); }
+html[data-ez="check"] .wrapper{ box-shadow:0 0 0 1px var(--ez-bd); }
+html[data-ez="check"] .intro-bg{ background:#fff; }
+html[data-ez="check"] .intro-bg::before, html[data-ez="check"] .result-hero::before{ display:none; }
+html[data-ez="check"] .intro-badge{ background:var(--ez-red-soft); border:0; color:var(--ez-red); font-size:14px; letter-spacing:.02em; }
+html[data-ez="check"] .intro-title{ color:var(--ez-ink); }
+html[data-ez="check"] .intro-title span{ color:var(--ez-red); }
+html[data-ez="check"] .intro-desc{ color:var(--ez-muted); font-size:16px; }
+html[data-ez="check"] .intro-pill{ background:var(--ez-bg2); border:1px solid var(--ez-bd); color:var(--ez-ink); font-size:14px; }
+html[data-ez="check"] .q-header{ background:#fff; }
+html[data-ez="check"] .result-hero{ background:#fff; border-bottom:1px solid var(--ez-bd); }
+html[data-ez="check"] .result-label{ color:var(--ez-muted); font-size:14px; }
+html[data-ez="check"] .score-num{ color:var(--ez-ink); }
+html[data-ez="check"] .score-num span{ color:var(--ez-muted); }
+html[data-ez="check"] .result-grade{ color:var(--ez-ink); font-size:24px; }
+html[data-ez="check"] .result-grade-sub{ color:var(--ez-muted); font-size:16px; }
+html[data-ez="check"] .score-ring .bg{ stroke:#EEEEF1 !important; }
+
+/* =========================================================
+   2) Press feedback — ปุ่ม การ์ด ชิป ยุบนิดหนึ่งตอนกด
+   ========================================================= */
+button, .btn, .cta-line, .tb-line, .btn2, .card, .chip, .qbtn, .qsub, .sbtn,
+.opt, .option, .chips label, .checks label, [role="button"], a.card, summary{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+button:not(:disabled):active, .btn:active, .cta-line:active, .tb-line:active, .btn2:active,
+a.card:active, .chip:active, .qbtn:active, .qsub:active, .sbtn:active, .opt:active, .option:active,
+.chips label:active, .checks label:active, [role="button"]:active{
+  transform:scale(.97) !important;
+}
+summary:active{ opacity:.75; }
+
+/* =========================================================
+   3) Focus ring — เห็นชัดตอนใช้คีย์บอร์ด / ตอนเลือกช่องกรอก
+   ========================================================= */
+:focus-visible{ outline:3px solid rgba(211,17,69,.45) !important; outline-offset:2px !important; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+input:focus, select:focus, textarea:focus{
+  outline:3px solid rgba(211,17,69,.22) !important; outline-offset:1px !important; border-color:var(--ez-red) !important;
+}
+input[type="checkbox"]:focus, input[type="radio"]:focus{ outline-offset:2px !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible{ outline:none !important; }
+
+/* =========================================================
+   4) In-line validation
+   ========================================================= */
+input.ez-ok{ border-color:var(--ez-ok) !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7F46' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 12px center !important; background-size:18px !important; padding-right:40px !important; }
+input.ez-bad{ border-color:var(--ez-bad) !important; }
+.ez-hint{ display:block; font-size:13px; line-height:1.4; margin:5px 2px 0; min-height:0; font-weight:500; }
+.ez-hint.ok{ color:var(--ez-ok); }
+.ez-hint.bad{ color:var(--ez-bad); }
+.ez-hint:empty{ display:none; }
+
+/* =========================================================
+   5) Loading button + Optimistic UI (ส่งแล้วทันที)
+   ========================================================= */
+.ez-loading{ position:relative !important; color:transparent !important; pointer-events:none; }
+.ez-loading > *{ visibility:hidden; }
+.ez-loading::after{
+  content:""; position:absolute; left:50%; top:50%; width:20px; height:20px; margin:-10px 0 0 -10px;
+  border-radius:50%; border:2.5px solid rgba(255,255,255,.55); border-top-color:#fff; animation:ez-spin .7s linear infinite;
+}
+.ez-done, .ez-done:disabled{ background:var(--ez-ok) !important; color:#fff !important; border-color:var(--ez-ok) !important; opacity:1 !important; box-shadow:none !important; animation:ez-pop .35s ease; }
+@keyframes ez-spin{ to{ transform:rotate(360deg); } }
+@keyframes ez-pop{ 0%{ transform:scale(.96); } 60%{ transform:scale(1.03); } 100%{ transform:scale(1); } }
+
+/* =========================================================
+   6) Toast (Undo / Copy / Hold hint) — ปัดซ้ายขวาเพื่อปิดได้ หรือกด ×
+   ========================================================= */
+.ez-toasts{ position:fixed; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:2147483000; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; padding:0 max(14px, env(safe-area-inset-left,0px)); }
+.ez-toast{ pointer-events:auto; display:flex; align-items:center; gap:10px; max-width:440px; width:max-content; min-width:220px;
+  background:#1F1B19; color:#fff; border-radius:14px; padding:11px 8px 11px 16px; font:500 14.5px/1.4 "Sarabun","Prompt",system-ui,sans-serif;
+  box-shadow:0 10px 30px rgba(0,0,0,.22); touch-action:pan-y; user-select:none; animation:ez-in .22s ease; }
+.ez-toast .m{ flex:1; }
+.ez-toast .act{ background:none; border:0; color:#FF8FB0; font:600 14.5px "Sarabun","Prompt",sans-serif; padding:6px 8px; border-radius:8px; cursor:pointer; }
+.ez-toast .x{ background:none; border:0; color:rgba(255,255,255,.6); font-size:20px; line-height:1; width:32px; height:32px; border-radius:8px; cursor:pointer; }
+.ez-toast.out{ animation:ez-out .2s ease forwards; }
+@keyframes ez-in{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+@keyframes ez-out{ to{ opacity:0; transform:translateY(12px); } }
+
+/* =========================================================
+   7) Quantity stepper
+   ========================================================= */
+.ez-step{ display:flex; align-items:stretch; gap:6px; width:100%; }
+.ez-step input{ flex:1; min-width:0; text-align:center; -moz-appearance:textfield; }
+.ez-step input::-webkit-outer-spin-button, .ez-step input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.ez-step button{ flex:0 0 44px; min-height:44px; border-radius:12px; border:1.5px solid var(--ez-bd); background:#fff; color:var(--ez-ink);
+  font:600 20px/1 "Prompt","Sarabun",sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+.ez-step button:hover{ border-color:var(--ez-red); color:var(--ez-red); }
+.ez-step button:disabled{ opacity:.35; cursor:default; }
+
+/* =========================================================
+   8) Toggle switch
+   ========================================================= */
+.ez-switch{ display:inline-flex; align-items:center; gap:10px; cursor:pointer; font:500 14.5px "Sarabun","Kanit",sans-serif; color:var(--ez-ink); user-select:none; }
+.ez-switch input{ position:absolute; opacity:0; width:1px; height:1px; }
+.ez-switch .tr{ position:relative; width:44px; height:26px; border-radius:20px; background:#D7D7DC; transition:background .2s ease; flex-shrink:0; }
+.ez-switch .tr::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s cubic-bezier(.3,1.4,.6,1); }
+.ez-switch input:checked + .tr{ background:var(--ez-red); }
+.ez-switch input:checked + .tr::after{ transform:translateX(18px); }
+.ez-switch input:focus-visible + .tr{ outline:3px solid rgba(211,17,69,.45); outline-offset:2px; }
+
+/* =========================================================
+   9) Badge bump
+   ========================================================= */
+.ez-bump{ animation:ez-bump .38s cubic-bezier(.3,1.6,.5,1); }
+@keyframes ez-bump{ 0%{ transform:scale(1); } 40%{ transform:scale(1.22); } 100%{ transform:scale(1); } }
+
+/* =========================================================
+   10) Hold to confirm
+   ========================================================= */
+[data-ez-hold]{ position:relative; overflow:hidden; -webkit-touch-callout:none; user-select:none; touch-action:manipulation; }
+[data-ez-hold]::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(211,17,69,.18); pointer-events:none; }
+[data-ez-hold].ez-holding::before{ width:100%; transition:width .9s linear; }
+.ez-hold-hint{ display:block; font-size:11.5px; font-weight:500; opacity:.7; margin-top:2px; }
+
+/* =========================================================
+   11) Skeleton loading (ตอนวิเคราะห์ผล)
+   ========================================================= */
+.ez-skel{ position:fixed; inset:0; z-index:2147482000; background:rgba(255,255,255,.97); display:flex; align-items:flex-start; justify-content:center; padding:calc(70px + env(safe-area-inset-top,0px)) 18px 0; animation:ez-fade .15s ease; }
+.ez-skel.out{ animation:ez-fadeout .25s ease forwards; }
+.ez-skel .box{ width:100%; max-width:520px; }
+.ez-skel .lbl{ font:500 14px "Prompt","Sarabun",sans-serif; color:var(--ez-muted); text-align:center; margin-bottom:18px; }
+.ez-skel .b{ border-radius:12px; margin:0 auto 12px; background:linear-gradient(90deg,#EFEFF2 0%,#F8F8FA 45%,#EFEFF2 90%); background-size:300% 100%; animation:ez-shim 1.1s linear infinite; }
+@keyframes ez-shim{ from{ background-position:100% 0; } to{ background-position:-100% 0; } }
+@keyframes ez-fade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes ez-fadeout{ to{ opacity:0; } }
+
+/* =========================================================
+   12) Copy feedback
+   ========================================================= */
+.ez-copy{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--ez-bd); background:#fff; color:var(--ez-ink); border-radius:30px; padding:5px 12px; font:500 13.5px "Sarabun","Kanit",sans-serif; cursor:pointer; vertical-align:middle; }
+.ez-copy svg{ width:14px; height:14px; }
+.ez-copy.ez-copied{ background:var(--ez-ok-soft); border-color:#BFE3CD; color:var(--ez-ok); }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  [data-ez-hold].ez-holding::before{ transition:width .9s linear !important; }
+}

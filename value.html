@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-ez="value">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -103,12 +103,13 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
 .ez-done a{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;border-radius:14px;background:#06C755;color:#fff;font-weight:600;text-decoration:none}
 .ez-lineonly{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:#6b7280;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer}
 </style>
+<link rel="stylesheet" href="/ez-ui.css">
 </head>
 <body>
 <div class="gut"><div class="col">
   <div class="top"><a class="brand" href="index.html">ประกันย่อยง่าย</a><a href="index.html">← กลับหน้าแรก</a></div>
 
-  <ol class="dots" id="dots" style="margin-bottom:22px" aria-label="ความคืบหน้า"><li></li><li></li><li></li><li></li></ol>
+  <ol class="dots" id="dots" data-ez-bump-kids style="margin-bottom:22px" aria-label="ความคืบหน้า"><li></li><li></li><li></li><li></li></ol>
 
   <!-- intro -->
   <section id="s0" class="card">
@@ -224,7 +225,7 @@ input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px #F7B5C4}
   </section>
 
   <!-- result -->
-  <div id="res" hidden>
+  <div id="res" hidden data-ez-skeleton="กำลังคำนวณผลของคุณ…">
     <section class="card hero">
       <p class="eyebrow">รายได้ที่ครอบครัวพึ่งพาคุณ</p>
       <p class="big" id="r-val"></p>
@@ -350,7 +351,7 @@ window.EZ = (function () {
     var phone = fmtPhone(normPhone($('ezPhone').value));
     $('ezPhone').value = phone;
     var b = build(name, phone);
-    sent = true; toggle();
+    sent = true; toggle(); if (window.EZUI) EZUI.sent($('ezSend'));
     sheet({ quiz: cfg.quiz + ' (ยินยอมให้ติดต่อ)', name: name, phone: phone, result: b.result, details: b.details });
     var done = $('ezDone');
     done.hidden = false;
@@ -607,5 +608,6 @@ window.EZ = (function () {
   show(0);
 })();
 </script>
+<script src="/ez-ui.js" defer></script>
 </body>
 </html>

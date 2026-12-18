@@ -1,4 +1,5 @@
-<!doctype html><html lang="th"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="th" data-ez="tax"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="/ez-ui.css">
+</head><body>
 <title>ภาษีย่อยง่าย 2569 | เครื่องคิดภาษีและลดหย่อนภาษีออนไลน์ ฟรี</title>
 <meta name="description" content="เครื่องคิดภาษีเงินได้บุคคลธรรมดา ปี 2569 ใส่รายได้แล้วดูว่าลดหย่อนอะไรได้อีก ประหยัดภาษีได้เท่าไร ฟรี ใช้เวลาไม่กี่นาที">
 <meta name="robots" content="index,follow">
@@ -1049,16 +1050,15 @@ if (typeof module !== 'undefined') module.exports = { RULES: RULES, compute: com
   });
   $('btn-mine').addEventListener('click', function () { S = Object.assign({}, BLANK, { sel: [] }); isExample = false; fillForm(); go(1); });
   $('btn-edit').addEventListener('click', function () { go(1); });
-  let armed = 0;
-  $('btn-reset').addEventListener('click', function (e) {
-    const b = e.currentTarget;
-    if (!armed) {
-      b.textContent = 'แตะอีกครั้งเพื่อล้าง'; b.classList.add('warn');
-      armed = setTimeout(function () { armed = 0; b.textContent = 'เริ่มใหม่'; b.classList.remove('warn'); }, 3500);
-      return;
-    }
-    clearTimeout(armed); armed = 0; b.textContent = 'เริ่มใหม่'; b.classList.remove('warn');
-    S = Object.assign({}, BLANK, { sel: [] }); isExample = false; fillForm(); go(1); toast('ล้างข้อมูลแล้ว');
+  // เริ่มใหม่: ล้างทันที + เลิกทำได้ภายใน 6 วินาที (Undo)
+  $('btn-reset').addEventListener('click', function () {
+    const prev = { S: JSON.parse(JSON.stringify(S)), ex: isExample, step: step };
+    S = Object.assign({}, BLANK, { sel: [] }); isExample = false; fillForm(); go(1);
+    if (window.EZUI) {
+      EZUI.toast('ล้างข้อมูลแล้ว', { action: 'เลิกทำ', ms: 6000, onAction: function () {
+        S = prev.S; isExample = prev.ex; fillForm(); go(prev.step); EZUI.toast('กู้ข้อมูลคืนแล้ว');
+      } });
+    } else { toast('ล้างข้อมูลแล้ว'); }
   });
 
   // ---------- helpers ----------
@@ -1355,15 +1355,15 @@ if (typeof module !== 'undefined') module.exports = { RULES: RULES, compute: com
     fb('leadErr', '');
     ph = ph.slice(0, 3) + '-' + ph.slice(3, 6) + '-' + ph.slice(6);
     const c = lastC, R = lastR, btn = $('btn-send');
-    btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+    btn.disabled = true; btn.textContent = 'กำลังส่ง…'; btn.classList.add('ez-loading');
     const result = 'ภาษี ' + baht(c.tax) + ' · ขั้น ' + pct(c.rate) + ' · ลดหย่อนแล้ว ' + baht(c.deductions + c.donations) + ' · เติมได้อีก ' + baht(R.room) + (R.keys.length ? ' · ที่เลือก เหลือภาษี ' + baht(R.combo.taxAfter) : '');
     sendToSheet({ quiz: QUIZ_NAME, name: name, phone: ph, result: result, details: detailsText(c, R) }).then(function (ok) {
       if (ok) {
-        leadSent = true; btn.textContent = 'ส่งแล้ว';
+        leadSent = true; btn.classList.remove('ez-loading'); btn.classList.add('ez-done'); btn.textContent = '✓ ส่งแล้ว';
         $('leadOk').hidden = false; $('leadOk').textContent = 'ส่งแล้ว ตัวแทนจะติดต่อกลับที่ ' + ph;
         $('leadFail').hidden = true; openModal();
       } else {
-        btn.disabled = false; btn.textContent = 'ส่งผลให้ตัวแทน';
+        btn.disabled = false; btn.classList.remove('ez-loading'); btn.textContent = 'ส่งผลให้ตัวแทน';
         $('leadFail').hidden = false;
         $('leadLine').href = LINE_MSG + encodeURIComponent('สวัสดีครับ ' + name + ' (' + ph + ') ขอปรึกษาแผนภาษี\n\n' + summaryText(c, R));
       }
@@ -1433,4 +1433,5 @@ if (typeof module !== 'undefined') module.exports = { RULES: RULES, compute: com
 })();
 </script>
 
+<script src="/ez-ui.js" defer></script>
 </body></html>

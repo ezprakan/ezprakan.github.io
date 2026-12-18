@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-ez="check">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -148,6 +148,7 @@ body{font-family:'Prompt',sans-serif;background:#f0f4f8;min-height:100vh;display
 .ez-lineonly{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:#6b7280;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer}
 .contact-err{color:#D31145;font-size:13px;margin:-6px 0 12px;line-height:1.5}
 </style>
+<link rel="stylesheet" href="/ez-ui.css">
 </head>
 <body>
 <div class="wrapper">
@@ -193,7 +194,7 @@ body{font-family:'Prompt',sans-serif;background:#f0f4f8;min-height:100vh;display
 <div class="screen" id="sc-quiz">
   <div class="q-header">
     <div class="q-meta">
-      <div class="q-step" id="qStep">ข้อ 1 จาก 9</div>
+      <div class="q-step" id="qStep" data-ez-bump>ข้อ 1 จาก 9</div>
       <div class="q-step-dots" id="qDots"></div>
     </div>
     <div id="qBadge"></div>
@@ -209,7 +210,7 @@ body{font-family:'Prompt',sans-serif;background:#f0f4f8;min-height:100vh;display
 </div>
 
 <!-- RESULT -->
-<div class="screen" id="sc-result">
+<div class="screen" id="sc-result" data-ez-skeleton="กำลังวิเคราะห์ผลของคุณ…">
   <div class="result-hero">
     <div class="result-label">ผลการประเมิน</div>
     <div class="score-ring">
@@ -253,7 +254,7 @@ body{font-family:'Prompt',sans-serif;background:#f0f4f8;min-height:100vh;display
       <svg width="20" height="20" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="white"/><path d="M40 22.3C40 15.5 33.3 10 24.9 10 16.4 10 9.8 15.5 9.8 22.3c0 6.1 5.4 11.2 12.7 12.2.5.1 1.2.3 1.3.8.2.4.1 1 .1 1.5l-.2 1.3c-.1.4-.4 1.7 1.5.9 1.8-.8 10-5.9 13.6-10.1C40 26.6 40 24.5 40 22.3z" fill="#06C755"/></svg>
       เพิ่มเพื่อน LINE OA รับคำปรึกษา
     </button>
-    <button class="btn-restart-r" onclick="restart()">🔄 เริ่มใหม่</button>
+    <button class="btn-restart-r" data-ez-hold="กดค้างไว้ 1 วินาทีเพื่อเริ่มใหม่ (คำตอบจะถูกล้าง)" onclick="restart()">🔄 เริ่มใหม่</button>
   </div>
 </div>
 </div>
@@ -371,7 +372,7 @@ window.EZ = (function () {
     var phone = fmtPhone(normPhone($('ezPhone').value));
     $('ezPhone').value = phone;
     var b = build(name, phone);
-    sent = true; toggle();
+    sent = true; toggle(); if (window.EZUI) EZUI.sent($('ezSend'));
     sheet({ quiz: cfg.quiz + ' (ยินยอมให้ติดต่อ)', name: name, phone: phone, result: b.result, details: b.details });
     var done = $('ezDone');
     done.hidden = false;
@@ -722,5 +723,6 @@ EZ.bind({
   }
 });
 </script>
+<script src="/ez-ui.js" defer></script>
 </body>
 </html>
